@@ -34,5 +34,5 @@ jobs:
     runs-on: ubuntu-latest
     needs: build
     steps:
-        - name: Deploy frontend to staging environment
-          run: curl ${{ secrets.RENDER_FRONTEND_STAGING_DEPLOY_HOOK }}
+      - name: Deploy frontend to staging environment
+        run: curl ${{ secrets.RENDER_FRONTEND_STAGING_DEPLOY_HOOK }}
