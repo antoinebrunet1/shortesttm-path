@@ -58,7 +58,7 @@ public class SecurityConfig {
   @Bean
   UrlBasedCorsConfigurationSource corsConfigurationSource() {
     CorsConfiguration configuration = new CorsConfiguration();
-    configuration.setAllowedOrigins(List.of("https://shortesttm-path-frontend.onrender.com/"));
+    configuration.setAllowedOrigins(List.of("https://shortesttm-path-ptgh.onrender.com"));
     configuration.setAllowedMethods(List.of("GET"));
     UrlBasedCorsConfigurationSource source = new UrlBasedCorsConfigurationSource();
     source.registerCorsConfiguration("/**", configuration);
