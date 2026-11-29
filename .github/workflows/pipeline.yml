@@ -27,4 +27,4 @@ jobs:
         uses: docker/build-push-action@v7
         with:
           push: true
-          tags: ${{ vars.DOCKERHUB_USERNAME }}/shortestm-path-frontend-staging:latest
+          tags: ${{ vars.DOCKERHUB_USERNAME }}/shortesttm-path-frontend-staging:latest
