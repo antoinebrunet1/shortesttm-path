@@ -7,7 +7,7 @@
 </p>
 
 <p align="center">
-  👉 <b>App link:</b> <a href="https://shortesttm-path-frontend.onrender.com/" target="_blank">https://shortesttm-path-frontend.onrender.com/</a>
+  👉 <b>App link:</b> <a href="https://shortesttm-path-ptgh.onrender.com" target="_blank">https://shortesttm-path-ptgh.onrender.com</a>
 </p>
 
 <div align="center">
