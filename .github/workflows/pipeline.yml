@@ -26,6 +26,6 @@ jobs:
       - name: Build and push
         uses: docker/build-push-action@v7
         with:
-          context: frontend/shortesttm-path
+          context: frontend/shortesttm-path/src
           push: true
           tags: ${{ vars.DOCKERHUB_USERNAME }}/shortesttm-path-frontend-staging:latest
