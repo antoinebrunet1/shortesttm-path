@@ -2,9 +2,9 @@
 
 FROM node:alpine
 
-WORKDIR ../shortesttm-path/src/app
+WORKDIR /src/app
 
-COPY . ../shortesttm-path/src/app
+COPY . /src/app
 
 RUN npm install -g @angular/cli
 
