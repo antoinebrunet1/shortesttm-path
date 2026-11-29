@@ -29,3 +29,10 @@ jobs:
           context: frontend/shortesttm-path
           push: true
           tags: ${{ vars.DOCKERHUB_USERNAME }}/shortesttm-path-frontend-staging:latest
+  deploy-staging:
+    name: Deploy to staging environment
+    runs-on: ubuntu-latest
+    needs: build
+    steps:
+        - name: Deploy to staging environment
+          run: curl ${{ secrets.RENDER_FRONTEND_STAGING_DEPLOY_HOOK }}
