@@ -55,3 +55,8 @@ jobs:
 #    secrets:
 #      frontend-deploy-hook: ${{ secrets.RENDER_FRONTEND_PRODUCTION_DEPLOY_HOOK }}
 #      backend-deploy-hook: ${{ secrets.RENDER_BACKEND_PRODUCTION_DEPLOY_HOOK }}
+  test-production:
+    name: Test production
+    uses: antoinebrunet1/shortesttm-path/.github/workflows/reusable_non_local_api_testing.yml@8ba1ee1ef467ace0910ee5f842dcf57068b47c25
+    with:
+      base-url: https://shortesttm-path-n22p.onrender.com
