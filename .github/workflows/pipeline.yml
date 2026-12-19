@@ -42,3 +42,5 @@ jobs:
     steps:
       - name: Deploy frontend to staging environment
         run: curl ${{ secrets.RENDER_FRONTEND_STAGING_DEPLOY_HOOK }}
+      - name: Deploy backend to staging environment
+        run: curl ${{ secrets.RENDER_BACKEND_STAGING_DEPLOY_HOOK }}
