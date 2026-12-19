@@ -36,12 +36,12 @@ jobs:
           push: true
           tags: ${{ vars.DOCKERHUB_USERNAME }}/shortesttm-path-backend:latest
   deploy-staging:
-    uses: antoinebrunet1/shortesttm-path/.github/workflows/reusable_deploy.yml@3257479760875750edefb973c1b5dc31703d5b12
+    uses: antoinebrunet1/shortesttm-path/.github/workflows/reusable_deploy.yml@0021190a79f302d9a4c3ccc37e5689ba047261b9
     secrets:
       frontend-deploy-hook: ${{ secrets.RENDER_FRONTEND_STAGING_DEPLOY_HOOK }}
       backend-deploy-hook: ${{ secrets.RENDER_BACKEND_STAGING_DEPLOY_HOOK }}
   deploy-production:
-    uses: antoinebrunet1/shortesttm-path/.github/workflows/reusable_deploy.yml@3257479760875750edefb973c1b5dc31703d5b12
+    uses: antoinebrunet1/shortesttm-path/.github/workflows/reusable_deploy.yml@0021190a79f302d9a4c3ccc37e5689ba047261b9
     secrets:
       frontend-deploy-hook: ${{ secrets.RENDER_FRONTEND_PRODUCTION_DEPLOY_HOOK }}
       backend-deploy-hook: ${{ secrets.RENDER_BACKEND_PRODUCTION_DEPLOY_HOOK }}
