@@ -46,6 +46,8 @@ jobs:
     needs: deploy-staging
     name: Test staging
     uses: antoinebrunet1/shortesttm-path/.github/workflows/reusable_non_local_api_testing.yml@8ba1ee1ef467ace0910ee5f842dcf57068b47c25
+    with:
+      base-url: https://shortesttm-path-backend-staging.onrender.com
   deploy-production:
     needs: deploy-staging
     name: Deploy production
