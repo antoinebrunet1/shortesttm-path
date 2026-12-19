@@ -1,0 +1,19 @@
+name: Reusable deploy workflow
+
+on:
+  workflow_call:
+    secrets:
+      frontend-deploy-hook:
+        required: true
+      backend-deploy-hook:
+        required: true
+
+jobs:
+  deploy:
+    name: Deploy
+    runs-on: ubuntu-latest
+    steps:
+      - name: Deploy frontend
+        run: curl ${{ secrects.frontend-deploy-hook }}
+      - name: Deploy backend
+        run: curl ${{ secrects.backend-deploy-hook }}
