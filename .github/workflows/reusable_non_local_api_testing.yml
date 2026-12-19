@@ -17,5 +17,6 @@ jobs:
         with:
           java-version: '21'
           distribution: 'temurin'
+          cache: maven
       - name: API testing
         run: make api-tests base_url=${{ inputs.base-url }}
