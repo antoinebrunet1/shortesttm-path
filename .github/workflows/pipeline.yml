@@ -10,6 +10,7 @@ on:
 
 jobs:
   build:
+    needs: sanity-check
     name: Build
     runs-on: ubuntu-latest
     steps:
@@ -37,12 +38,14 @@ jobs:
           tags: ${{ vars.DOCKERHUB_USERNAME }}/shortesttm-path-backend:latest
   deploy-staging:
     needs: build
+    name: Deploy staging
     uses: antoinebrunet1/shortesttm-path/.github/workflows/reusable_deploy.yml@0021190a79f302d9a4c3ccc37e5689ba047261b9
     secrets:
       frontend-deploy-hook: ${{ secrets.RENDER_FRONTEND_STAGING_DEPLOY_HOOK }}
       backend-deploy-hook: ${{ secrets.RENDER_BACKEND_STAGING_DEPLOY_HOOK }}
   deploy-production:
     needs: deploy-staging
+    name: Deploy production
     uses: antoinebrunet1/shortesttm-path/.github/workflows/reusable_deploy.yml@0021190a79f302d9a4c3ccc37e5689ba047261b9
     secrets:
       frontend-deploy-hook: ${{ secrets.RENDER_FRONTEND_PRODUCTION_DEPLOY_HOOK }}

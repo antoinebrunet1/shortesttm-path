@@ -12,7 +12,7 @@ cov-frontend:
 	| grep "Lines        :" | cut -d ':' -f 2 | cut -d '%' -f 1 | cut -d ' ' -f 2 | awk '{ if ($$1 < 80) exit 1 }'
 
 api-tests:
-	cd api_testing/shortesttm_path_api_testing && mvn clean test
+	cd api_testing/shortesttm_path_api_testing && mvn clean test -Dbase_url=$(base_url)
 
 run-backend:
 	cd backend/shortesttm_path && ./mvnw spring-boot:run

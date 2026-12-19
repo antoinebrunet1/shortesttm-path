@@ -15,7 +15,7 @@ import org.testng.annotations.Test;
 public class Tests {
   @BeforeClass
   public void setup() {
-    RestAssured.baseURI = "http://localhost:8080";
+    RestAssured.baseURI = System.getProperty("base_url");
   }
 
   private void validateBody(Response response, String testCaseName) throws IOException {
