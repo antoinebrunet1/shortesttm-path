@@ -9,49 +9,49 @@ on:
       - main
 
 jobs:
-  build:
-    name: Build
-    runs-on: ubuntu-latest
-    steps:
-      - uses: actions/checkout@v6
-      - name: Login to Docker Hub
-        uses: docker/login-action@v4
-        with:
-          username: ${{ vars.DOCKERHUB_USERNAME }}
-          password: ${{ secrets.DOCKERHUB_TOKEN }}
-      - name: Set up QEMU
-        uses: docker/setup-qemu-action@v4
-      - name: Set up Docker Buildx
-        uses: docker/setup-buildx-action@v4
-      - name: Build and push frontend
-        uses: docker/build-push-action@v7
-        with:
-          context: frontend/shortesttm-path
-          push: true
-          tags: ${{ vars.DOCKERHUB_USERNAME }}/shortesttm-path-frontend:latest
-      - name: Build and push backend
-        uses: docker/build-push-action@v7
-        with:
-          context: backend/shortesttm_path
-          push: true
-          tags: ${{ vars.DOCKERHUB_USERNAME }}/shortesttm-path-backend:latest
-  deploy-staging:
-    needs: build
-    name: Deploy staging
-    uses: antoinebrunet1/shortesttm-path/.github/workflows/reusable_deploy.yml@0021190a79f302d9a4c3ccc37e5689ba047261b9
-    secrets:
-      frontend-deploy-hook: ${{ secrets.RENDER_FRONTEND_STAGING_DEPLOY_HOOK }}
-      backend-deploy-hook: ${{ secrets.RENDER_BACKEND_STAGING_DEPLOY_HOOK }}
+#  build:
+#    name: Build
+#    runs-on: ubuntu-latest
+#    steps:
+#      - uses: actions/checkout@v6
+#      - name: Login to Docker Hub
+#        uses: docker/login-action@v4
+#        with:
+#          username: ${{ vars.DOCKERHUB_USERNAME }}
+#          password: ${{ secrets.DOCKERHUB_TOKEN }}
+#      - name: Set up QEMU
+#        uses: docker/setup-qemu-action@v4
+#      - name: Set up Docker Buildx
+#        uses: docker/setup-buildx-action@v4
+#      - name: Build and push frontend
+#        uses: docker/build-push-action@v7
+#        with:
+#          context: frontend/shortesttm-path
+#          push: true
+#          tags: ${{ vars.DOCKERHUB_USERNAME }}/shortesttm-path-frontend:latest
+#      - name: Build and push backend
+#        uses: docker/build-push-action@v7
+#        with:
+#          context: backend/shortesttm_path
+#          push: true
+#          tags: ${{ vars.DOCKERHUB_USERNAME }}/shortesttm-path-backend:latest
+#  deploy-staging:
+#    needs: build
+#    name: Deploy staging
+#    uses: antoinebrunet1/shortesttm-path/.github/workflows/reusable_deploy.yml@0021190a79f302d9a4c3ccc37e5689ba047261b9
+#    secrets:
+#      frontend-deploy-hook: ${{ secrets.RENDER_FRONTEND_STAGING_DEPLOY_HOOK }}
+#      backend-deploy-hook: ${{ secrets.RENDER_BACKEND_STAGING_DEPLOY_HOOK }}
   test-staging:
     needs: deploy-staging
     name: Test staging
     uses: antoinebrunet1/shortesttm-path/.github/workflows/reusable_non_local_api_testing.yml@8ba1ee1ef467ace0910ee5f842dcf57068b47c25
     with:
       base-url: https://shortesttm-path-backend-staging.onrender.com
-  deploy-production:
-    needs: deploy-staging
-    name: Deploy production
-    uses: antoinebrunet1/shortesttm-path/.github/workflows/reusable_deploy.yml@0021190a79f302d9a4c3ccc37e5689ba047261b9
-    secrets:
-      frontend-deploy-hook: ${{ secrets.RENDER_FRONTEND_PRODUCTION_DEPLOY_HOOK }}
-      backend-deploy-hook: ${{ secrets.RENDER_BACKEND_PRODUCTION_DEPLOY_HOOK }}
+#  deploy-production:
+#    needs: deploy-staging
+#    name: Deploy production
+#    uses: antoinebrunet1/shortesttm-path/.github/workflows/reusable_deploy.yml@0021190a79f302d9a4c3ccc37e5689ba047261b9
+#    secrets:
+#      frontend-deploy-hook: ${{ secrets.RENDER_FRONTEND_PRODUCTION_DEPLOY_HOOK }}
+#      backend-deploy-hook: ${{ secrets.RENDER_BACKEND_PRODUCTION_DEPLOY_HOOK }}
