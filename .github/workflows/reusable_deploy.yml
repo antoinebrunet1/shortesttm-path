@@ -14,6 +14,6 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - name: Deploy frontend
-        run: curl ${{ secrects.frontend-deploy-hook }}
+        run: curl ${{ secrets.frontend-deploy-hook }}
       - name: Deploy backend
-        run: curl ${{ secrects.backend-deploy-hook }}
+        run: curl ${{ secrets.backend-deploy-hook }}
