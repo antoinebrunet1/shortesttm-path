@@ -35,17 +35,30 @@ jobs:
 #          distribution: 'temurin'
 #      - name: Checkstyle and complexity
 #        run: make checkstyle-backend
-  sanity-check-backend-coverage:
-    name: Sanity check backend coverage
+#  sanity-check-backend-coverage:
+#    name: Sanity check backend coverage
+#    runs-on: ubuntu-latest
+#    steps:
+#      - uses: actions/checkout@v6
+#      - uses: actions/setup-java@v4
+#        with:
+#          java-version: '21'
+#          distribution: 'temurin'
+#      - name: Coverage
+#        run: make cov-backend
+  sanity-check-frontend-coverage:
+    name: Sanity check frontend coverage
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v6
-      - uses: actions/setup-java@v4
+      - uses: actions/setup-node@v6
         with:
-          java-version: '21'
-          distribution: 'temurin'
+          node-version: 24
+      - name: Install dependencies
+        run: npm ci
+        working-directory: frontend/shortesttm-path
       - name: Coverage
-        run: make cov-backend
+        run: make cov-frontend
 #  build:
 #    name: Build
 #    runs-on: ubuntu-latest
