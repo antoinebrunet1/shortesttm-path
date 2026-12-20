@@ -1,6 +1,6 @@
 describe("Home page tests", () => {
   beforeEach(() => {
-    cy.visit("http://localhost:4200/");
+    cy.visit("/");
   });
 
   it("sameMetroLine", () => {
