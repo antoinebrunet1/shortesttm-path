@@ -146,11 +146,11 @@ jobs:
 #    uses: antoinebrunet1/shortesttm-path/.github/workflows/reusable_non_local_api_testing.yml@8ba1ee1ef467ace0910ee5f842dcf57068b47c25
 #    with:
 #      base-url: https://shortesttm-path-backend-staging.onrender.com
-#  staging-e2e-testing:
-#    name: Staging end-to-end testing
-#    uses: antoinebrunet1/shortesttm-path/.github/workflows/reusable_non_local_e2e_testing.yml@3ca8e8c3260c046e3ba7c713727195a450d00899
-#    with:
-#      base-url: https://shortesttm-path-frontend-staging.onrender.com
+  staging-e2e-testing:
+    name: Staging end-to-end testing
+    uses: antoinebrunet1/shortesttm-path/.github/workflows/reusable_non_local_e2e_testing.yml@3ca8e8c3260c046e3ba7c713727195a450d00899
+    with:
+      base-url: https://shortesttm-path-frontend-staging.onrender.com
 #  deploy-production:
 #    needs: wait-for-staging-deployments
 #    name: Deploy production
