@@ -123,13 +123,15 @@ jobs:
       - name: Build and push staging frontend
         uses: docker/build-push-action@v7
         with:
-          context: frontend/shortesttm-path/dockerfiles/staging
+          context: frontend/shortesttm-path
+          file: frontend/shortesttm-path/dockerfiles/staging/Dockerfile
           push: true
           tags: ${{ vars.DOCKERHUB_USERNAME }}/shortesttm-path-staging-frontend:latest
       - name: Build and push production frontend
         uses: docker/build-push-action@v7
         with:
-          context: frontend/shortesttm-path/dockerfiles/production
+          context: frontend/shortesttm-path
+          file: frontend/shortesttm-path/dockerfiles/production/Dockerfile
           push: true
           tags: ${{ vars.DOCKERHUB_USERNAME }}/shortesttm-path-production-frontend:latest
       - name: Build and push backend

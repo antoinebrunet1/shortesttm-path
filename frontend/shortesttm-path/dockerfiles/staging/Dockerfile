@@ -1,7 +1,7 @@
 #Source: https://jonathanantoine.medium.com/hosting-an-angular-application-inside-a-docker-container-with-nginx-b10f3f0a4c26
 
 FROM node:lts-slim AS build
-WORKDIR ../../src
+WORKDIR /src
 RUN npm install -g @angular/cli
 
 COPY package*.json ./
