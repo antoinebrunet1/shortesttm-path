@@ -36,7 +36,7 @@ api-load-testing-html-report:
 	cd performance_testing/load_testing/api && jmeter -n -t test_plan.jmx -l results.jtl -e -o report
 
 wait-for-deployments:
-	bash wait_for_deployments.sh $(api_key) $(frontend_service_id) $(backend_service_id)
+	bash wait_for_deployments.sh "$(api_key)" "$(frontend_service_id)" "$(backend_service_id)"
 
 deployments-are-live:
 	curl -H "$(auth)" "$(frontend_url)" | grep -q "live" && curl -H "$(auth)" "$(backend_url)" | grep -q "live"
