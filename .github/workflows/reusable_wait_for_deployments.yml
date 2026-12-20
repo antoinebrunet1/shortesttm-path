@@ -1,0 +1,19 @@
+name: Reusable wait for deployments workflow
+
+on:
+  workflow_call:
+    inputs:
+      frontend-service-id:
+        required: true
+        type: string
+      backend-service-id:
+        required: true
+        type: string
+
+jobs:
+  wait-for-deployments:
+    name: Wait for deployments
+    runs-on: ubuntu-latest
+    steps:
+      - name: Wait for deployments
+        run: make wait-for-deployments api_key=${{ secrets.RENDER_API_KEY }} frontend_service_id=${{ inputs.frontend-service-id }} backend_service_id=${{ inputs.backend-service-id }}
