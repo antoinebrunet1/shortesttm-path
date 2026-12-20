@@ -15,5 +15,6 @@ jobs:
     name: Wait for deployments
     runs-on: ubuntu-latest
     steps:
+      - uses: actions/checkout@v6
       - name: Wait for deployments
         run: make wait-for-deployments api_key=${{ secrets.RENDER_API_KEY }} frontend_service_id=${{ inputs.frontend-service-id }} backend_service_id=${{ inputs.backend-service-id }}

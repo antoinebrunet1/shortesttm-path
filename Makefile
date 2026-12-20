@@ -42,4 +42,4 @@ deployment-is-live:
 	curl -H "$(auth)" "$(deploy_url)" | grep -q "live"
 
 deployments-are-live:
-	deployment-is-live $(auth) $(frontend_url) && deployment-is-live $(auth) $(backend_url)
+	make deployment-is-live $(auth) $(frontend_url) && deployment-is-live $(auth) $(backend_url)
