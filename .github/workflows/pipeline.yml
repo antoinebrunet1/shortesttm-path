@@ -167,7 +167,7 @@ jobs:
     with:
       base-url: https://shortesttm-path-frontend-staging.onrender.com
   deploy-production:
-#    needs: staging-e2e-testing
+    needs: staging-e2e-testing
     name: Deploy production
     uses: antoinebrunet1/shortesttm-path/.github/workflows/reusable_deploy.yml@0021190a79f302d9a4c3ccc37e5689ba047261b9
     secrets:
