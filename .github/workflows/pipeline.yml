@@ -42,6 +42,13 @@ jobs:
 #    secrets:
 #      frontend-deploy-hook: ${{ secrets.RENDER_FRONTEND_STAGING_DEPLOY_HOOK }}
 #      backend-deploy-hook: ${{ secrets.RENDER_BACKEND_STAGING_DEPLOY_HOOK }}
+#  wait-for-staging-deployments:
+#    needs: deploy-staging
+#    name: Wait for staging deployments
+#    runs-on: ubuntu-latest
+#    steps:
+#      - name: Wait for staging deployments
+#        run: make wait-for-deployments api_key=${{ secrets.RENDER_API_KEY }} frontend_service_id=${{ vars.FRONTEND_STAGING_SERVICE_ID }} backend_service_id=${{ vars.BACKEND_STAGING_SERVICE_ID }}
 #  test-staging:
 #    needs: deploy-staging
 #    name: Test staging

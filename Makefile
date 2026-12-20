@@ -34,3 +34,12 @@ run-e2e-tests:
 
 api-load-testing-html-report:
 	cd performance_testing/load_testing/api && jmeter -n -t test_plan.jmx -l results.jtl -e -o report
+
+wait-for-deployments:
+	bash wait_for_deployments.sh $(api_key) $(frontend_service_id) $(backend_service_id)
+
+deployment-is-live:
+	curl -H "$(auth)" "$(deploy_url)" | grep -q "live"
+
+deployments-are-live:
+	deployment-is-live $(auth) $(frontend_url) $(backend_url)
