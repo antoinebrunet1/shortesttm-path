@@ -38,39 +38,39 @@ jobs:
   deploy-staging:
     needs: build
     name: Deploy staging
-    uses: antoinebrunet1/shortesttm-path/.github/workflows/pipeline/reusable_deploy.yml@0021190a79f302d9a4c3ccc37e5689ba047261b9
+    uses: antoinebrunet1/shortesttm-path/.github/workflows/reusable_deploy.yml@0021190a79f302d9a4c3ccc37e5689ba047261b9
     secrets:
       frontend-deploy-hook: ${{ secrets.RENDER_FRONTEND_STAGING_DEPLOY_HOOK }}
       backend-deploy-hook: ${{ secrets.RENDER_BACKEND_STAGING_DEPLOY_HOOK }}
   wait-for-staging-deployments:
     needs: deploy-staging
     name: Wait for staging deployments
-    uses: antoinebrunet1/shortesttm-path/.github/workflows/pipeline/reusable_wait_for_deployments.yml@b33a42e80f92d46cee1530dafb4ab4edfb6fb24f
+    uses: antoinebrunet1/shortesttm-path/.github/workflows/reusable_wait_for_deployments.yml@b33a42e80f92d46cee1530dafb4ab4edfb6fb24f
     with:
       frontend-service-id: ${{ vars.FRONTEND_STAGING_SERVICE_ID }}
       backend-service-id: ${{ vars.BACKEND_STAGING_SERVICE_ID }}
 #  test-staging:
 #    needs: deploy-staging
 #    name: Test staging
-#    uses: antoinebrunet1/shortesttm-path/.github/workflows/pipeline/reusable_non_local_api_testing.yml@8ba1ee1ef467ace0910ee5f842dcf57068b47c25
+#    uses: antoinebrunet1/shortesttm-path/.github/workflows/reusable_non_local_api_testing.yml@8ba1ee1ef467ace0910ee5f842dcf57068b47c25
 #    with:
 #      base-url: https://shortesttm-path-backend-staging.onrender.com
   deploy-production:
     needs: wait-for-staging-deployments
     name: Deploy production
-    uses: antoinebrunet1/shortesttm-path/.github/workflows/pipeline/reusable_deploy.yml@0021190a79f302d9a4c3ccc37e5689ba047261b9
+    uses: antoinebrunet1/shortesttm-path/.github/workflows/reusable_deploy.yml@0021190a79f302d9a4c3ccc37e5689ba047261b9
     secrets:
       frontend-deploy-hook: ${{ secrets.RENDER_FRONTEND_PRODUCTION_DEPLOY_HOOK }}
       backend-deploy-hook: ${{ secrets.RENDER_BACKEND_PRODUCTION_DEPLOY_HOOK }}
   wait-for-production-deployments:
     needs: deploy-production
     name: Wait for production deployments
-    uses: antoinebrunet1/shortesttm-path/.github/workflows/pipeline/reusable_wait_for_deployments.yml@b33a42e80f92d46cee1530dafb4ab4edfb6fb24f
+    uses: antoinebrunet1/shortesttm-path/.github/workflows/reusable_wait_for_deployments.yml@b33a42e80f92d46cee1530dafb4ab4edfb6fb24f
     with:
       frontend-service-id: ${{ vars.FRONTEND_PRODUCTION_SERVICE_ID }}
       backend-service-id: ${{ vars.BACKEND_PRODUCTION_SERVICE_ID }}
 #  test-production:
 #    name: Test production
-#    uses: antoinebrunet1/shortesttm-path/.github/workflows/pipeline/reusable_non_local_api_testing.yml@8ba1ee1ef467ace0910ee5f842dcf57068b47c25
+#    uses: antoinebrunet1/shortesttm-path/.github/workflows/reusable_non_local_api_testing.yml@8ba1ee1ef467ace0910ee5f842dcf57068b47c25
 #    with:
 #      base-url: https://shortesttm-path-n22p.onrender.com
