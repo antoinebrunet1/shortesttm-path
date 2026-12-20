@@ -9,6 +9,21 @@ on:
       - main
 
 jobs:
+  sanity-check-api-testing:
+    name: Sanity check API testing
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v6
+      - uses: actions/setup-java@v4
+        with:
+          java-version: '21'
+          distribution: 'temurin'
+      - name: Run backend with nohup and in background
+        run: make run-backend-nohup-background
+      - name: Wait for API
+        run: make wait-for-api
+      - name: API testing
+        run: make api-tests
 #  build:
 #    name: Build
 #    runs-on: ubuntu-latest
@@ -49,12 +64,12 @@ jobs:
 #    with:
 #      frontend-service-id: ${{ vars.FRONTEND_STAGING_SERVICE_ID }}
 #      backend-service-id: ${{ vars.BACKEND_STAGING_SERVICE_ID }}
-  staging-api-tests:
+#  staging-api-tests:
 #    needs: deploy-staging
-    name: Staging API tests
-    uses: antoinebrunet1/shortesttm-path/.github/workflows/reusable_non_local_api_testing.yml@8ba1ee1ef467ace0910ee5f842dcf57068b47c25
-    with:
-      base-url: https://shortesttm-path-backend-staging.onrender.com
+#    name: Staging API tests
+#    uses: antoinebrunet1/shortesttm-path/.github/workflows/reusable_non_local_api_testing.yml@8ba1ee1ef467ace0910ee5f842dcf57068b47c25
+#    with:
+#      base-url: https://shortesttm-path-backend-staging.onrender.com
 #  deploy-production:
 #    needs: wait-for-staging-deployments
 #    name: Deploy production
@@ -69,8 +84,8 @@ jobs:
 #    with:
 #      frontend-service-id: ${{ vars.FRONTEND_PRODUCTION_SERVICE_ID }}
 #      backend-service-id: ${{ vars.BACKEND_PRODUCTION_SERVICE_ID }}
-  production-api-tests:
-    name: Production API tests
-    uses: antoinebrunet1/shortesttm-path/.github/workflows/reusable_non_local_api_testing.yml@8ba1ee1ef467ace0910ee5f842dcf57068b47c25
-    with:
-      base-url: https://shortesttm-path-n22p.onrender.com
+#  production-api-tests:
+#    name: Production API tests
+#    uses: antoinebrunet1/shortesttm-path/.github/workflows/reusable_non_local_api_testing.yml@8ba1ee1ef467ace0910ee5f842dcf57068b47c25
+#    with:
+#      base-url: https://shortesttm-path-n22p.onrender.com
