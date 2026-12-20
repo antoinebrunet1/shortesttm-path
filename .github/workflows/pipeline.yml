@@ -43,7 +43,7 @@ jobs:
 #      frontend-deploy-hook: ${{ secrets.RENDER_FRONTEND_STAGING_DEPLOY_HOOK }}
 #      backend-deploy-hook: ${{ secrets.RENDER_BACKEND_STAGING_DEPLOY_HOOK }}
   wait-for-staging-deployments:
-    needs: deploy-staging
+#    needs: deploy-staging
     name: Wait for staging deployments
     uses: antoinebrunet1/shortesttm-path/.github/workflows/reusable_wait_for_deployments.yml@37ea2204f97eb20c62ef716d00284e4a88916112
     with:
