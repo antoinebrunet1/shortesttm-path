@@ -160,8 +160,8 @@ jobs:
 #    with:
 #      frontend-service-id: ${{ vars.FRONTEND_PRODUCTION_SERVICE_ID }}
 #      backend-service-id: ${{ vars.BACKEND_PRODUCTION_SERVICE_ID }}
-#  production-api-tests:
-#    name: Production API tests
+#  production-api-testing:
+#    name: Production API testing
 #    uses: antoinebrunet1/shortesttm-path/.github/workflows/reusable_non_local_api_testing.yml@8ba1ee1ef467ace0910ee5f842dcf57068b47c25
 #    with:
 #      base-url: https://shortesttm-path-n22p.onrender.com
