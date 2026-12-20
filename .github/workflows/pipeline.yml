@@ -45,7 +45,7 @@ jobs:
   wait-for-staging-deployments:
 #    needs: deploy-staging
     name: Wait for staging deployments
-    uses: antoinebrunet1/shortesttm-path/.github/workflows/reusable_wait_for_deployments.yml@37ea2204f97eb20c62ef716d00284e4a88916112
+    uses: antoinebrunet1/shortesttm-path/.github/workflows/reusable_wait_for_deployments.yml@b33a42e80f92d46cee1530dafb4ab4edfb6fb24f
     with:
       frontend-service-id: ${{ vars.FRONTEND_STAGING_SERVICE_ID }}
       backend-service-id: ${{ vars.BACKEND_STAGING_SERVICE_ID }}
