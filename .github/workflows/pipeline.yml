@@ -191,4 +191,4 @@ jobs:
     name: Production end-to-end testing
     uses: antoinebrunet1/shortesttm-path/.github/workflows/reusable_non_local_e2e_testing.yml@3ca8e8c3260c046e3ba7c713727195a450d00899
     with:
-      base-url: https://shortesttm-path-n22p.onrender.com
+      base-url: https://shortesttm-path-hwyw.onrender.com
