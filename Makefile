@@ -38,8 +38,5 @@ api-load-testing-html-report:
 wait-for-deployments:
 	bash wait_for_deployments.sh $(api_key) $(frontend_service_id) $(backend_service_id)
 
-deployment-is-live:
-	curl -H "$(auth)" "$(deploy_url)" | grep -q "live"
-
 deployments-are-live:
-	make deployment-is-live auth=$(auth) deploy_url=$(frontend_url) && deployment-is-live auth=$(auth) deploy_url=$(backend_url)
+	curl -H "$(auth)" "$(frontend_url)" | grep -q "live" && curl -H "$(auth)" "$(backend_url)" | grep -q "live"
