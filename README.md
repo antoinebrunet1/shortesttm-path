@@ -133,6 +133,32 @@ The main branch of this repository contains a GitHub Actions CI/CD pipeline to i
 7. The end-to-end tests pass.
 8. The performance tests pass.
 
+## CI/CD pipeline
+
+This project has a GitHub Actions CI/CD pipeline defined in `.github/workflows/pipeline.yml`.
+
+## Parts of the pipeline with their stages with what is tested
+
+1. Integration
+   1. Sanity check
+      1. API testing
+      2. Backend checkstyle and complexity
+      3. Backend coverage
+      4. Frontend coverage
+      5. End-to-end testing
+      6. Performance testing
+2. Delivery
+   1. Build
+3. Deployment
+   1. Staging deployment
+   2. Staging testing
+      1. API testing
+      2. End-to-end testing
+   3. Production deployment
+   4. Production testing
+      1. API testing
+      2. End-to-end testing
+
 ## ✅ Check code quality locally ✅
 
 ### Backend
